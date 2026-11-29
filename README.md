@@ -5,7 +5,9 @@ Site de prezentare pentru Protopopiatul Greco-Catolic Beiuș: Biserica „Sfinț
 Autor: Luca Zima
 
 ## Tehnologii
-HTML, CSS și JavaScript simplu, fără framework-uri. Three.js pentru crucea 3D din hero, Leaflet + OpenStreetMap pentru harta parohiilor, Formspree pentru formularul de contact.
+HTML, CSS și JavaScript simplu, fără framework-uri. Three.js pentru crucea 3D din hero, Leaflet + OpenStreetMap pentru hărți, Formspree pentru formularul de contact.
+
+Three.js (0.160.0) și Leaflet (1.9.4) sunt copiate în `assets/vendor/`, ca site-ul să nu depindă de alte servere. Din afară se încarcă doar imaginile hărții (OpenStreetMap). Pentru o versiune nouă se înlocuiesc fișierele din `assets/vendor/` și se schimbă numărul versiunii aici.
 
 ## Structură
 ```
@@ -22,6 +24,7 @@ assets/js/       scripturi
 assets/img/      imagini
 assets/video/    video-ul din hero
 assets/fonts/    fonturi găzduite local
+assets/vendor/   Three.js și Leaflet, copiate local (cu licențele lor)
 assets/models/   modelul 3D al crucii (.glb)
 data/            program.json, parohii.json, institutii.json — datele care se actualizează
 scripts/         generatorul paginilor de parohii și instituții (Node)
