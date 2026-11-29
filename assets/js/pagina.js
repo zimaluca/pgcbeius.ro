@@ -31,6 +31,13 @@
     if (e.key === 'Escape') seteazaMeniu(false);
   });
 
+  if (document.querySelector('base')) {
+    const aici = location.pathname + location.search;
+    document.querySelectorAll('a[href^="#"], use[href^="#"]').forEach((el) => {
+      el.setAttribute('href', aici + el.getAttribute('href'));
+    });
+  }
+
   document.querySelectorAll('[data-an]').forEach((el) => {
     el.textContent = new Date().getFullYear();
   });

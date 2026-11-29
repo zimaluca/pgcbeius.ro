@@ -247,6 +247,16 @@ COLECTII.forEach((c) => {
   total += elemente.length;
 });
 
+const bazaDinamica = (html) => {
+  const linkuri = [...html.matchAll(/^ {2}(?:<link rel="(?:icon|stylesheet)"[^>]*>|<script src="[^"]+" defer><\/script>)\n/gm)];
+  const fara = linkuri.reduce((h, m) => h.replace(m[0], ''), html);
+  const scris = JSON.stringify(linkuri.map((m) => m[0].trim()).join('')).replace(/<\//g, '<\\/');
+  const script =
+    "  <script>(() => { const baza = location.hostname.endsWith('.github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/'; " +
+    `document.write('<base href="' + baza + '">' + ${scris}); })();</script>\n`;
+  return fara.replace(/(<meta name="robots"[^>]*>\n)/, `$1${script}`).replace(/\n{3,}/g, '\n\n');
+};
+
 const PAGINI = [
   {
     fisier: 'despre.html',
@@ -264,8 +274,9 @@ const PAGINI = [
     fisier: '404.html',
     titlu: 'Pagina nu a fost găsită',
     descriere: 'Pagina căutată nu există.',
-    radacina: '/',
+    radacina: '',
     neindexata: true,
+    bazaDinamica: true,
   },
 ];
 
@@ -279,7 +290,7 @@ PAGINI.forEach((pg) => {
     robots: pg.neindexata ? '  <meta name="robots" content="noindex">' : '',
     continut,
   });
-  fs.writeFileSync(path.join(RADACINA, pg.fisier), html);
+  fs.writeFileSync(path.join(RADACINA, pg.fisier), pg.bazaDinamica ? bazaDinamica(html) : html);
   console.log(`  generat: ${pg.fisier}`);
 });
 

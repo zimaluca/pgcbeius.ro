@@ -48,7 +48,7 @@ Aceste pagini nu se editează de mână: se modifică datele, șabloanele sau `s
 
 Parohiile și instituțiile folosesc aceleași șabloane: `scripts/sabloane/colectie.html` (harta + lista) și `element.html` (pagina unui loc). Textele care diferă (titluri, etichetele din fișă, parametrul din adresă) stau în lista `COLECTII` din `scripts/genereaza.js`. Pentru o colecție nouă se adaugă un element în `COLECTII` și un fișier în `data/`.
 
-`404.html` folosește căi absolute (`/assets/...`), ca să funcționeze la orice adresă greșită. Merge corect pe domeniul propriu (pgcbeius.ro) sau pe serverul local.
+`404.html` apare la orice adresă greșită, deci nu poate folosi căi relative obișnuite. Un mic script din `<head>` află singur rădăcina site-ului (`/` pe pgcbeius.ro sau pe serverul local, `/pgcbeius.ro/` pe GitHub Pages) și încarcă stilurile de acolo. Scriptul e pus automat de generator (`bazaDinamica` în `scripts/genereaza.js`).
 
 ### Câmpurile unei parohii
 | Câmp | Obligatoriu | Exemplu |
