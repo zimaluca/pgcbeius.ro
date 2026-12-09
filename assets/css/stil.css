@@ -171,7 +171,8 @@ section[id] { scroll-margin-top: var(--inaltime-nav); }
   border-bottom: 1px solid transparent;
   transition: border-color var(--durata-scurta) var(--curba);
 }
-.nav__linkuri a:hover { border-bottom-color: var(--auriu); }
+.nav__linkuri a:hover,
+.nav__linkuri a[aria-current] { border-bottom-color: var(--auriu); }
 
 .nav__cta { justify-self: end; }
 

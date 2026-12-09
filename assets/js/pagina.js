@@ -31,6 +31,53 @@
     if (e.key === 'Escape') seteazaMeniu(false);
   });
 
+  const linkuri = [...document.querySelectorAll('.nav__linkuri a')];
+
+  linkuri.forEach((a) => {
+    const tinta = new URL(a.href);
+    if (!tinta.hash && tinta.pathname.endsWith('/') && location.pathname.startsWith(tinta.pathname)) {
+      a.setAttribute('aria-current', 'page');
+    }
+  });
+
+  const urmarite = linkuri
+    .map((a) => {
+      const tinta = new URL(a.href);
+      const sectiune = tinta.pathname === location.pathname && tinta.hash
+        ? document.getElementById(tinta.hash.slice(1))
+        : null;
+      return sectiune ? { a, sectiune } : null;
+    })
+    .filter(Boolean);
+
+  if (urmarite.length) {
+    const contact = document.getElementById('contact');
+    const zone = contact ? [...urmarite, { a: null, sectiune: contact }] : urmarite;
+    let programat = false;
+
+    const actualizeazaActiv = () => {
+      programat = false;
+      const linie = window.innerHeight * 0.35;
+      const activa = zone.find(({ sectiune }) => {
+        const r = sectiune.getBoundingClientRect();
+        return r.top <= linie && r.bottom > linie;
+      });
+      urmarite.forEach(({ a }) => {
+        if (activa && activa.a === a) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+
+    actualizeazaActiv();
+    window.addEventListener('scroll', () => {
+      if (!programat) {
+        programat = true;
+        requestAnimationFrame(actualizeazaActiv);
+      }
+    }, { passive: true });
+    window.addEventListener('resize', actualizeazaActiv);
+  }
+
   if (document.querySelector('base')) {
     const aici = location.pathname + location.search;
     document.querySelectorAll('a[href^="#"], use[href^="#"]').forEach((el) => {
