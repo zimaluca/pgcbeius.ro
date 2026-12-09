@@ -7,7 +7,7 @@
 - [ ] Textele dintre `[paranteze]` din `index.html`.
 - [ ] Imaginea Palatului din „Locuri din Beiuș” e generată cu AI (Higgsfield) și NU arată clădirea reală. Se înlocuiește cu o fotografie reală, iar eticheta „Imagine provizorie” se șterge. Biserica și Oratoriul au deja fotografii reale.
 - [ ] Versetul din hero (acum: Ioan 1, 5).
-- [ ] Coordonatele bisericii în `assets/js/harta.js` (acum: centrul Beiușului).
+- [x] Harta de la Contact arată biserica din Beiuș, cu coordonatele luate din `data/parohii.json` (parohia cu `programPrincipal`). Dacă adresa de contact va fi biroul parohial, nu biserica, se schimbă locul de pe hartă.
 - [ ] Beiuș (`data/parohii.json`): datele vin din raportul de cercetare. De confirmat cu protopopiatul: anul sfințirii (2002, nu 2003), adresa exactă (Calea Bihorului nr. 28), coordonatele pe OpenStreetMap.
 - [ ] Oratoriul „Colț de Rai” (`data/institutii.json`): numărul de pe Calea Bihorului („53-37” sau „35-37”?) și coordonatele pinului din Google Maps. Acum sunt provizoriu coordonatele bisericii. Fotografia clădirii (`assets/img/institutii/oratoriul-colt-de-rai.jpg`) are doar 680×510 px; ar fi bine una mai mare, făcută pe verticală. Pe plăcuța de lângă ușă pare să scrie numărul (poate „28 B”), de verificat la fața locului. Pozele cu copii doar cu acordul scris al părinților. Răspunsurile rămase deschise sunt în raportul de cercetare din proiect.
 - [ ] Pagina Palatului Episcopal: probabil tot în `data/institutii.json`, după cercetare. Până atunci, cardul de pe prima pagină duce la `palatul-episcopal.html`, care nu există încă.

@@ -17,6 +17,10 @@
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     });
 
+  const parohii = fetch('data/parohii.json')
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .catch(() => []);
+
   const elTeaser = document.getElementById('harta-teaser');
   if (elTeaser) {
     const harta = L.map(elTeaser, {
@@ -32,22 +36,28 @@
     harta.setView(peMobil ? BEIUS : [46.66, 22.2], 11);
     straturi().addTo(harta);
 
-    fetch('data/parohii.json')
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((parohii) => {
-        parohii.forEach((p) => {
-          L.circleMarker(p.coordonate, pin).addTo(harta).bindTooltip(p.localitate, { direction: 'top' });
-        });
-      })
-      .catch(() => {
+    parohii.then((lista) => {
+      if (!lista.length) {
         L.circleMarker(BEIUS, pin).addTo(harta).bindTooltip('Beiuș', { direction: 'top' });
+        return;
+      }
+      lista.forEach((p) => {
+        L.circleMarker(p.coordonate, pin).addTo(harta).bindTooltip(p.localitate, { direction: 'top' });
       });
+    });
   }
 
   const elContact = document.getElementById('harta-contact');
   if (elContact) {
     const harta = L.map(elContact, { scrollWheelZoom: false }).setView(BEIUS, 15);
     straturi().addTo(harta);
-    L.circleMarker(BEIUS, pin).addTo(harta).bindTooltip('Protopopiatul Greco-Catolic Beiuș');
+
+    parohii.then((lista) => {
+      const biserica = lista.find((p) => p.programPrincipal);
+      const loc = biserica ? biserica.coordonate : BEIUS;
+      const eticheta = biserica ? biserica.nume : 'Protopopiatul Greco-Catolic Beiuș';
+      harta.setView(loc, 16);
+      L.circleMarker(loc, pin).addTo(harta).bindTooltip(eticheta);
+    });
   }
 })();
