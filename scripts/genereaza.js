@@ -248,7 +248,7 @@ COLECTII.forEach((c) => {
 });
 
 const bazaDinamica = (html) => {
-  const linkuri = [...html.matchAll(/^ {2}(?:<link rel="(?:icon|stylesheet)"[^>]*>|<script src="[^"]+" defer><\/script>)\n/gm)];
+  const linkuri = [...html.matchAll(/^ {2}(?:<link rel="(?:icon|apple-touch-icon|manifest|stylesheet)"[^>]*>|<script src="[^"]+" defer><\/script>)\n/gm)];
   const fara = linkuri.reduce((h, m) => h.replace(m[0], ''), html);
   const scris = JSON.stringify(linkuri.map((m) => m[0].trim()).join('')).replace(/<\//g, '<\\/');
   const script =

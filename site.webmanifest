@@ -1,0 +1,16 @@
+{
+  "name": "Protopopiatul Greco-Catolic Beiuș",
+  "short_name": "PGC Beiuș",
+  "description": "Programul slujbelor, parohiile și instituțiile Protopopiatului Greco-Catolic Beiuș.",
+  "lang": "ro",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF6EE",
+  "theme_color": "#7A1E2C",
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

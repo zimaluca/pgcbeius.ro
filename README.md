@@ -18,10 +18,11 @@ institutii/                      harta + paginile instituțiilor, ex. Oratoriul 
 despre.html                      despre site, simbolistica culorilor
 politica-de-confidentialitate.html
 404.html
+site.webmanifest                 numele și iconițele pentru „Adaugă pe ecranul principal”
 
 assets/css/      stiluri (variabile.css = culori, fonturi, spațieri)
 assets/js/       scripturi
-assets/img/      imagini
+assets/img/      imagini (icon-*.png = iconițele pentru telefon, făcute din favicon.svg)
 assets/video/    video-ul din hero
 assets/fonts/    fonturi găzduite local
 assets/vendor/   Three.js și Leaflet, copiate local (cu licențele lor)
