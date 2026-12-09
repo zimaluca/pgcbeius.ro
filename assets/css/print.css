@@ -1,0 +1,119 @@
+@page { margin: 1.6cm 1.5cm; }
+
+html { font-size: 10.5pt; scroll-behavior: auto; }
+
+body {
+  background: #fff !important;
+  color: #000;
+}
+
+*,
+*::before,
+*::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+.sari,
+.nav__meniu,
+.nav__comutator,
+.nav__cta,
+.hero__fundal,
+.hero__strat,
+.hero__cruce,
+.hero__nota,
+.harta-teaser,
+.contact__harta,
+.formular,
+.parohie__harta,
+.parohii__harta,
+.galerie-foto,
+.vizualizator,
+.eticheta-provizorie,
+.reper__imagine,
+main .buton,
+.reper > a,
+.subsol nav,
+.subsol .culori,
+.taine__lista summary::after,
+.eroare-404__linkuri,
+.leaflet-container,
+canvas,
+video {
+  display: none !important;
+}
+
+.nav {
+  position: static;
+  height: auto;
+  padding-bottom: 0.4cm;
+  margin-bottom: 0.6cm;
+  background: none !important;
+  color: var(--text);
+  border-bottom: 1px solid var(--auriu);
+  backdrop-filter: none;
+}
+.nav__interior { display: block; }
+
+.pagina-interioara { padding-top: 0; }
+
+.hero {
+  min-height: 0;
+  display: block;
+  color: var(--text);
+  text-align: center;
+}
+.hero__continut { padding: 0.4cm 0 0.8cm; }
+.hero__verset { font-size: 18pt; max-width: none; }
+.hero__referinta { color: var(--auriu-text); }
+
+.sectiune,
+.sectiune--calda,
+.antet-pagina,
+.subsol {
+  background: none !important;
+}
+.sectiune { padding-block: 0.6cm; }
+
+.container { max-width: none; padding-inline: 0; }
+
+.triptic { display: block; }
+.reper { padding: 0 0 0.4cm; }
+
+details > summary { list-style: none; font-weight: 700; }
+details > summary::-webkit-details-marker { display: none; }
+
+.parohie__sus { grid-template-columns: 6cm 1fr; gap: 0.8cm; align-items: start; }
+.parohie__imagine { max-width: 6cm; }
+
+.subsol {
+  margin-top: 0.8cm;
+  padding-top: 0.4cm;
+  border-top: 1px solid var(--auriu);
+  color: var(--text);
+}
+
+a { color: inherit; }
+.articol a[href^="http"]::after,
+.parohie__sectiune a[href^="http"]::after {
+  content: " (" attr(href) ")";
+  font-size: 0.85em;
+  word-break: break-all;
+}
+
+h1, h2, h3 { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+
+.program > *,
+.program-special,
+.cler,
+.reper,
+.fisa,
+.parohie__sus,
+.taine details,
+.culoare,
+figure {
+  break-inside: avoid;
+}

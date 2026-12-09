@@ -85,6 +85,19 @@
     });
   }
 
+  window.addEventListener('beforeprint', () => {
+    document.querySelectorAll('details:not([open])').forEach((d) => {
+      d.dataset.deschisLaPrint = '';
+      d.open = true;
+    });
+  });
+  window.addEventListener('afterprint', () => {
+    document.querySelectorAll('details[data-deschis-la-print]').forEach((d) => {
+      d.open = false;
+      delete d.dataset.deschisLaPrint;
+    });
+  });
+
   document.querySelectorAll('[data-an]').forEach((el) => {
     el.textContent = new Date().getFullYear();
   });

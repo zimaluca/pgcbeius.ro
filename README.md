@@ -20,7 +20,7 @@ politica-de-confidentialitate.html
 404.html
 site.webmanifest                 numele și iconițele pentru „Adaugă pe ecranul principal”
 
-assets/css/      stiluri (variabile.css = culori, fonturi, spațieri)
+assets/css/      stiluri (variabile.css = culori, fonturi, spațieri; print.css = cum arată paginile la printare)
 assets/js/       scripturi
 assets/img/      imagini (icon-*.png = iconițele pentru telefon, făcute din favicon.svg)
 assets/video/    video-ul din hero
