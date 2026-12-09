@@ -38,15 +38,85 @@
         "paragrafe": [
           "În altarul bisericii se află o relicvă a Sfântului Protomartir Ștefan. Parohia păstrează și moaște ale Fericitului Valeriu Traian Frențiu, primite în 2020, precum și relicve ale Sfinților Trei Ierarhi, primite în 2026."
         ]
+      }
+    ],
+    "cronologie": [
+      {
+        "an": "1712",
+        "text": "Parohia greco-catolică din Beiuș apare în matricole."
       },
       {
-        "titlu": "Știați că?",
-        "paragrafe": [
-          "Piatra de temelie a bisericii a fost sfințită chiar în ziua hramului, pe 30 ianuarie 2000.",
-          "La sfințirea din 2002 au participat trei ierarhi greco-catolici, între care Mitropolitul Lucian Mureșan.",
-          "Relicvele Sfinților Trei Ierarhi au ajuns la Beiuș în 2026, de la Arhiepiscopia de Milano."
-        ]
+        "an": "1777",
+        "text": "Se înființează Episcopia Greco-Catolică de Oradea, care primește domeniul Beiușului."
+      },
+      {
+        "an": "c. 1800",
+        "text": "Episcopul Ignatie Darabant ridică în centrul orașului biserica greco-catolică „Sfântul Dumitru”."
+      },
+      {
+        "an": "1828",
+        "text": "Episcopul Samuil Vulcan întemeiază gimnaziul din care provine Colegiul Național „Samuil Vulcan”."
+      },
+      {
+        "an": "1940–1947",
+        "text": "Episcopul Valeriu Traian Frențiu locuiește în Palatul Episcopal din Beiuș."
+      },
+      {
+        "an": "1948",
+        "text": "Biserica Greco-Catolică este suprimată, iar biserica „Sfântul Dumitru” trece la cultul ortodox."
+      },
+      {
+        "an": "2000",
+        "text": "Pe 30 ianuarie, de hram, se sfințește piatra de temelie a bisericii noi de pe Calea Bihorului."
+      },
+      {
+        "an": "2002",
+        "text": "Pe 14 aprilie, biserica „Sfinții Trei Ierarhi” este sfințită de trei ierarhi greco-catolici."
+      },
+      {
+        "an": "2015",
+        "text": "Pr. Zorel Zima devine paroh și protopop de Beiuș."
+      },
+      {
+        "an": "2020",
+        "text": "După lucrări în interior, biserica este resfințită de PS Virgil Bercea."
+      },
+      {
+        "an": "2026",
+        "text": "Parohia primește relicve ale Sfinților Trei Ierarhi, iar Nunțiul Apostolic celebrează aici o Liturghie arhierească."
       }
+    ],
+    "personalitati": [
+      {
+        "nume": "Ignatie Darabant",
+        "ani": "1738–1805",
+        "rol": "Episcop de Oradea, ctitorul bisericii istorice „Sfântul Dumitru” din Beiuș."
+      },
+      {
+        "nume": "Samuil Vulcan",
+        "rol": "Episcop de Oradea, a întemeiat în 1828 gimnaziul din Beiuș."
+      },
+      {
+        "nume": "Fericitul Valeriu Traian Frențiu",
+        "rol": "Episcop de Oradea, a locuit la Beiuș între 1940 și 1947. Parohia păstrează moaște ale lui."
+      },
+      {
+        "nume": "pr. Ioan Mada",
+        "rol": "Parohul care a ridicat biserica „Sfinții Trei Ierarhi”, împreună cu credincioșii."
+      },
+      {
+        "nume": "PS Virgil Bercea",
+        "rol": "Episcop greco-catolic de Oradea. A sfințit piatra de temelie, biserica și apoi a resfințit-o în 2020."
+      },
+      {
+        "nume": "prof. Ioan Bușiția",
+        "rol": "Dirijor la Beiuș. Corul bisericii îi poartă numele."
+      }
+    ],
+    "curiozitati": [
+      "Piatra de temelie a bisericii a fost sfințită chiar în ziua hramului, pe 30 ianuarie 2000.",
+      "La sfințirea din 2002 au participat trei ierarhi greco-catolici, între care Mitropolitul Lucian Mureșan.",
+      "Relicvele Sfinților Trei Ierarhi au ajuns la Beiuș în 2026, de la Arhiepiscopia de Milano."
     ],
     "galerie": [],
     "test": false

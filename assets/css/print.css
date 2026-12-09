@@ -17,6 +17,7 @@ body {
 }
 
 .sari,
+.cuprins,
 .nav__meniu,
 .nav__comutator,
 .nav__cta,
@@ -86,6 +87,8 @@ details > summary { list-style: none; font-weight: 700; }
 details > summary::-webkit-details-marker { display: none; }
 
 .parohie__sus { grid-template-columns: 6cm 1fr; gap: 0.8cm; align-items: start; }
+.parohie__corp--cu-cuprins { display: block; }
+.parohie__sectiune--stiati::after { display: none; }
 .parohie__imagine { max-width: 6cm; }
 
 .subsol {
@@ -111,6 +114,9 @@ p, li { orphans: 3; widows: 3; }
 .cler,
 .reper,
 .fisa,
+.cronologie li,
+.personalitati li,
+.stiati li,
 .parohie__sus,
 .taine details,
 .culoare,

@@ -128,14 +128,83 @@ const fisa = (p, c) => {
   return c.campuri.map(([eticheta, camp]) => randFisa(eticheta, p[camp])).join('') + program + '\n        ';
 };
 
-const sectiuni = (p) => {
-  if (!p.sectiuni || !p.sectiuni.length) return '';
-  const continut = p.sectiuni
-    .map((s) => `        <section class="parohie__sectiune">\n          <h2>${esc(s.titlu)}</h2>\n${s.paragrafe
-      .map((t) => `          <p>${esc(t)}</p>`)
-      .join('\n')}\n        </section>`)
+const ancora = (text) =>
+  text
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+const ESTE_STIATI = /^știați că/i;
+
+const sectiuneText = (s) => ({
+  titlu: s.titlu,
+  html: s.paragrafe.map((t) => `          <p>${esc(t)}</p>`).join('\n'),
+});
+
+const cronologie = (lista) => ({
+  titlu: 'Cronologie',
+  clasa: 'parohie__sectiune--cronologie',
+  html: `          <ol class="cronologie">\n${lista
+    .map((r) => `            <li>\n              <span class="cronologie__an">${esc(r.an)}</span>\n              <p>${esc(r.text)}</p>\n            </li>`)
+    .join('\n')}\n          </ol>`,
+});
+
+const personalitati = (lista) => ({
+  titlu: 'Personalități',
+  html: `          <ul class="personalitati">\n${lista
+    .map((om) => `            <li>\n              <p class="personalitati__nume">${esc(om.nume)}</p>${
+      om.ani ? `\n              <p class="personalitati__ani">${esc(om.ani)}</p>` : ''
+    }\n              <p>${esc(om.rol)}</p>\n            </li>`)
+    .join('\n')}\n          </ul>`,
+});
+
+const curiozitati = (lista) => ({
+  titlu: 'Știați că?',
+  clasa: 'parohie__sectiune--stiati',
+  html: `          <ul class="stiati">\n${lista
+    .map((t) => `            <li><svg aria-hidden="true" viewBox="0 0 74.16 99.93"><use href="#cruce"/></svg><p>${esc(t)}</p></li>`)
+    .join('\n')}\n          </ul>`,
+});
+
+const blocuri = (p) => {
+  const lista = [];
+  const stiati = [...(p.curiozitati || [])];
+  (p.sectiuni || []).forEach((s) => {
+    if (ESTE_STIATI.test(s.titlu)) {
+      stiati.push(...s.paragrafe);
+      return;
+    }
+    lista.push(sectiuneText(s));
+    if (s.titlu === 'Istoric' && p.cronologie && p.cronologie.length) lista.push(cronologie(p.cronologie));
+  });
+  if (p.cronologie && p.cronologie.length && !lista.some((b) => b.titlu === 'Cronologie')) {
+    lista.push(cronologie(p.cronologie));
+  }
+  if (p.personalitati && p.personalitati.length) lista.push(personalitati(p.personalitati));
+  if (stiati.length) lista.push(curiozitati(stiati));
+  return lista.map((b) => ({ ...b, id: ancora(b.titlu) }));
+};
+
+const sectiuni = (lista) => {
+  if (!lista.length) return '';
+  const continut = lista
+    .map((b) => `        <section class="parohie__sectiune${b.clasa ? ` ${b.clasa}` : ''}" id="${b.id}" aria-labelledby="titlu-${b.id}">\n          <h2 id="titlu-${b.id}">${esc(b.titlu)}</h2>\n${b.html}\n        </section>`)
     .join('\n');
-  return `      <div class="parohie__continut">\n${continut}\n      </div>\n`;
+  return `${continut}\n`;
+};
+
+const cuprins = (lista, areGalerie) => {
+  const intrari = [
+    ...lista.map((b) => [b.id, b.titlu]),
+    ['unde-se-afla', 'Unde se află'],
+    ...(areGalerie ? [['galerie', 'Galerie foto']] : []),
+  ];
+  if (intrari.length < 4) return '';
+  return `      <nav class="cuprins" aria-label="Cuprins">\n        <ol>\n${intrari
+    .map(([id, titlu]) => `          <li><a href="#${id}">${esc(titlu)}</a></li>`)
+    .join('\n')}\n        </ol>\n      </nav>\n`;
 };
 
 const EXTENSII_IMAGINI = /\.(jpe?g|png|webp|avif)$/i;
@@ -169,13 +238,16 @@ const galerieHtml = (imagini, radacina) => {
       return `          <li><a href="${esc(src)}" data-galerie><img src="${esc(src)}" alt="${esc(img.alt)}" loading="lazy"></a></li>`;
     })
     .join('\n');
-  return `      <section class="galerie-foto" aria-labelledby="titlu-galerie">\n        <h2 id="titlu-galerie">Galerie foto</h2>\n        <ul class="galerie">\n${elemente}\n        </ul>\n      </section>\n`;
+  return `      <section class="galerie-foto" id="galerie" aria-labelledby="titlu-galerie">\n        <h2 id="titlu-galerie">Galerie foto</h2>\n        <ul class="galerie">\n${elemente}\n        </ul>\n      </section>\n`;
 };
 
 const galerie = (p) => galerieHtml(imaginiGalerie(p.slug, p.galerie || []), '../');
 
-const paginaElement = (p, c) =>
-  completeaza(citeste('element.html'), {
+const paginaElement = (p, c) => {
+  const lista = blocuri(p);
+  const htmlGalerie = galerie(p);
+  const meniu = cuprins(lista, Boolean(htmlGalerie));
+  return completeaza(citeste('element.html'), {
     ...comune,
     titlu: esc(`${p.nume} | Protopopiatul Greco-Catolic Beiuș`),
     descriere: esc(p.rezumat || `${p.nume}, ${p.localitate}.`),
@@ -194,12 +266,17 @@ const paginaElement = (p, c) =>
       ? `<img src="../${esc(p.imagine)}" alt="${esc(p.nume)} din ${esc(p.localitate)}"${p.imagineFocus ? ` style="object-position: ${esc(p.imagineFocus)}"` : ''}>`
       : `<span>${esc(c.locImagine)}</span>`,
     fisa: fisa(p, c),
-    sectiuni: sectiuni(p),
-    galerie: galerie(p),
+    lead: p.rezumat && !p.test ? `        <p class="intro antet-pagina__lead">${esc(p.rezumat)}</p>\n` : '',
+    cuprins: meniu,
+    clasaCorp: meniu ? 'parohie__corp parohie__corp--cu-cuprins' : 'parohie__corp',
+    sectiuni: sectiuni(lista),
+    galerie: htmlGalerie,
+    linkHarti: `https://www.google.com/maps/search/?api=1&query=${p.coordonate[0]},${p.coordonate[1]}`,
     adresaText: esc(p.adresa || p.localitate),
     etichetaHartaMica: esc(c.etichetaHartaMica(p)),
     date: jsonInPagina([pentruHarta(p, c)]),
   });
+};
 
 const paginaLista = (elemente, c) =>
   completeaza(citeste('colectie.html'), {

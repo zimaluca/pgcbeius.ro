@@ -40,7 +40,7 @@
     }
   });
 
-  const urmarite = linkuri
+  const urmarite = [...linkuri, ...document.querySelectorAll('.cuprins a')]
     .map((a) => {
       const tinta = new URL(a.href);
       const sectiune = tinta.pathname === location.pathname && tinta.hash

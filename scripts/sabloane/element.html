@@ -32,7 +32,7 @@
       <header class="antet-pagina">
         <p class="firimituri"><a href="./">{{titluLista}}</a> / {{localitate}}</p>
         <h1>{{nume}}</h1>
-{{notaTest}}
+{{lead}}{{notaTest}}
       </header>
 
       <div class="parohie__sus">
@@ -40,17 +40,23 @@
         <dl class="fisa">{{fisa}}</dl>
       </div>
 
-{{sectiuni}}
-      <section class="parohie__locatie" aria-labelledby="titlu-locatie">
+      <div class="{{clasaCorp}}">
+{{cuprins}}      <div class="parohie__principal">
+{{sectiuni}}      <section class="parohie__locatie" id="unde-se-afla" aria-labelledby="titlu-locatie">
         <div>
           <h2 id="titlu-locatie">Unde se află</h2>
           <p>{{adresaText}}</p>
-          <a class="buton buton--plin" href="./?{{parametru}}={{slug}}">Vezi pe harta mare</a>
+          <div class="parohie__butoane">
+            <a class="buton buton--plin" href="./?{{parametru}}={{slug}}">Vezi pe harta mare</a>
+            <a class="buton buton--contur" href="{{linkHarti}}" target="_blank" rel="noopener">Deschide în Google Maps</a>
+          </div>
         </div>
         <div id="harta-parohie" class="parohie__harta" data-slug="{{slug}}" role="img" aria-label="{{etichetaHartaMica}}"></div>
       </section>
 
-{{galerie}}    </div>
+{{galerie}}      </div>
+      </div>
+    </div>
   </main>
 
 {{subsol}}

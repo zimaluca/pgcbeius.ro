@@ -76,22 +76,26 @@
         </dl>
       </div>
 
-      <div class="parohie__continut">
-        <section class="parohie__sectiune">
-          <h2>Istoric</h2>
+      <div class="parohie__corp">
+      <div class="parohie__principal">
+        <section class="parohie__sectiune" id="istoric" aria-labelledby="titlu-istoric">
+          <h2 id="titlu-istoric">Istoric</h2>
           <p>[Text de test.]</p>
         </section>
-      </div>
-
-      <section class="parohie__locatie" aria-labelledby="titlu-locatie">
+      <section class="parohie__locatie" id="unde-se-afla" aria-labelledby="titlu-locatie">
         <div>
           <h2 id="titlu-locatie">Unde se află</h2>
           <p>Localitate de test Nord</p>
-          <a class="buton buton--plin" href="./?parohie=parohie-test-nord">Vezi pe harta mare</a>
+          <div class="parohie__butoane">
+            <a class="buton buton--plin" href="./?parohie=parohie-test-nord">Vezi pe harta mare</a>
+            <a class="buton buton--contur" href="https://www.google.com/maps/search/?api=1&query=46.715,22.28" target="_blank" rel="noopener">Deschide în Google Maps</a>
+          </div>
         </div>
         <div id="harta-parohie" class="parohie__harta" data-slug="parohie-test-nord" role="img" aria-label="Hartă cu locația bisericii din Localitate de test Nord"></div>
       </section>
 
+      </div>
+      </div>
     </div>
   </main>
 
