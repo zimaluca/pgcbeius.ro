@@ -6,12 +6,57 @@
   padding-bottom: var(--s-12);
 }
 
-.parohii__harta {
+.parohii__bloc-harta {
   position: sticky;
   top: calc(var(--inaltime-nav) + var(--s-3));
+}
+.parohii__harta {
   height: min(72vh, 640px);
   border: 1px solid rgba(184, 145, 58, 0.5);
   border-radius: var(--colt-mic);
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-4);
+  margin: var(--s-2) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--marime-mica);
+  color: var(--text-estompat);
+}
+.legenda li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.legenda__semn {
+  flex: none;
+  box-sizing: border-box;
+  border-radius: 50%;
+}
+.legenda__semn--parohie {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--visiniu);
+  background: var(--auriu);
+}
+.legenda__semn--filiala {
+  width: 10px;
+  height: 10px;
+  margin-inline: 2px;
+  border: 2px solid var(--auriu);
+  background: var(--crem);
+}
+.legenda__semn--romb {
+  width: 11px;
+  height: 11px;
+  margin-inline: 1.5px;
+  border: 2px solid var(--auriu);
+  border-radius: 1px;
+  background: var(--visiniu);
+  transform: rotate(45deg);
 }
 
 .parohii__numar {
@@ -385,9 +430,11 @@
   .parohie__locatie {
     grid-template-columns: 1fr;
   }
-  .parohii__harta {
+  .parohii__bloc-harta {
     position: relative;
     top: 0;
+  }
+  .parohii__harta {
     height: 60vh;
   }
   .parohie__imagine {

@@ -66,7 +66,14 @@
       </header>
 
       <div class="parohii">
-        <div id="harta-parohii" class="parohii__harta" role="region" aria-label="Harta parohiilor"></div>
+        <div class="parohii__bloc-harta">
+          <div id="harta-parohii" class="parohii__harta" role="region" aria-label="Harta parohiilor"></div>
+          <ul class="legenda" aria-label="Legenda hărții">
+            <li><span class="legenda__semn legenda__semn--parohie" aria-hidden="true"></span>Biserică parohială</li>
+            <li><span class="legenda__semn legenda__semn--filiala" aria-hidden="true"></span>Filială</li>
+            <li><span class="legenda__semn legenda__semn--romb" aria-hidden="true"></span>Alte locuri ale protopopiatului</li>
+          </ul>
+        </div>
         <div class="parohii__lista">
           <p class="parohii__numar">3 parohii</p>
           <ul class="lista-parohii">
@@ -122,7 +129,8 @@
     </div>
   </footer>
 
-  <script type="application/json" id="date-parohii" data-parametru="parohie" data-link="Pagina parohiei">[{"slug":"beius","nume":"Biserica Greco-Catolică „Sfinții Trei Ierarhi”","detaliu":"Hram: Sfinții Trei Ierarhi: Vasile cel Mare, Grigore Teologul și Ioan Gură de Aur","eticheta":"Beiuș","coordonate":[46.6653,22.3582],"filiale":[]},{"slug":"parohie-test-nord","nume":"Parohie de test Nord","detaliu":"Hram: [hram]","eticheta":"Localitate de test Nord","coordonate":[46.715,22.28],"filiale":[{"nume":"Biserica de test din Satul Est","localitate":"Satul Est","coordonate":[46.73,22.33],"ancora":"filiala-satul-est"},{"nume":"Biserica de test din Satul Vest","localitate":"Satul Vest","coordonate":[46.7,22.23],"ancora":"filiala-satul-vest"}]},{"slug":"parohie-test-sud","nume":"Parohie de test Sud","detaliu":"Hram: [hram]","eticheta":"Localitate de test Sud","coordonate":[46.59,22.43],"filiale":[]}]</script>
+  <script type="application/json" id="date-parohii" data-parametru="parohie" data-link="Pagina parohiei" data-forma="cerc">[{"slug":"beius","nume":"Biserica Greco-Catolică „Sfinții Trei Ierarhi”","detaliu":"Hram: Sfinții Trei Ierarhi: Vasile cel Mare, Grigore Teologul și Ioan Gură de Aur","eticheta":"Beiuș","coordonate":[46.6653,22.3582],"filiale":[]},{"slug":"parohie-test-nord","nume":"Parohie de test Nord","detaliu":"Hram: [hram]","eticheta":"Localitate de test Nord","coordonate":[46.715,22.28],"filiale":[{"nume":"Biserica de test din Satul Est","localitate":"Satul Est","coordonate":[46.73,22.33],"ancora":"filiala-satul-est"},{"nume":"Biserica de test din Satul Vest","localitate":"Satul Vest","coordonate":[46.7,22.23],"ancora":"filiala-satul-vest"}]},{"slug":"parohie-test-sud","nume":"Parohie de test Sud","detaliu":"Hram: [hram]","eticheta":"Localitate de test Sud","coordonate":[46.59,22.43],"filiale":[]}]</script>
+  <script type="application/json" id="date-locuri">[{"nume":"Oratoriul „Colț de Rai”","detaliu":"Centru pentru copii și tineri al Parohiei Greco-Catolice Beiuș","coordonate":[46.6653,22.3582],"url":"../institutii/oratoriul-colt-de-rai.html","textLink":"Pagina instituției"}]</script>
   <script src="../assets/vendor/leaflet/leaflet.js"></script>
   <script src="../assets/js/pagina.js" defer></script>
   <script src="../assets/js/harta-parohii.js" defer></script>

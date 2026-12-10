@@ -38,6 +38,26 @@
     harta.setView(peMobil ? BEIUS : [46.66, 22.2], 11);
     straturi().addTo(harta);
 
+    Promise.all([
+      fetch('data/institutii.json').then((r) => (r.ok ? r.json() : [])).catch(() => []),
+      parohii,
+    ]).then(([locuri, lista]) => {
+      const biserici = lista.flatMap((p) => [p.coordonate, ...(p.filiale || []).map((f) => f.coordonate)])
+        .filter((c) => Array.isArray(c) && c.length === 2)
+        .map((c) => harta.latLngToLayerPoint(c));
+      locuri.forEach((loc) => {
+        const aici = harta.latLngToLayerPoint(loc.coordonate);
+        const suprapus = biserici.some((b) => aici.distanceTo(b) < 16);
+        const icon = L.divIcon({
+          className: 'pin-romb',
+          html: '<span></span>',
+          iconSize: [12, 12],
+          ...(suprapus ? { iconAnchor: [-8, 13] } : {}),
+        });
+        L.marker(loc.coordonate, { icon, keyboard: false }).addTo(harta).bindTooltip(loc.nume, { direction: 'top' });
+      });
+    });
+
     parohii.then((lista) => {
       if (!lista.length) {
         L.circleMarker(BEIUS, pin).addTo(harta).bindTooltip('Beiuș', { direction: 'top' });

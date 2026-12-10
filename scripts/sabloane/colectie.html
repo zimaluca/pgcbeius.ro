@@ -35,7 +35,9 @@
       </header>
 
       <div class="parohii">
-        <div id="harta-parohii" class="parohii__harta" role="region" aria-label="{{etichetaHarta}}"></div>
+        <div class="parohii__bloc-harta">
+          <div id="harta-parohii" class="parohii__harta" role="region" aria-label="{{etichetaHarta}}"></div>
+{{legenda}}        </div>
         <div class="parohii__lista">
           <p class="parohii__numar">{{numar}}</p>
           <ul class="lista-parohii">
@@ -47,7 +49,8 @@
   </main>
 
 {{subsol}}
-  <script type="application/json" id="date-parohii" data-parametru="{{parametru}}" data-link="{{textLink}}">{{date}}</script>
+  <script type="application/json" id="date-parohii" data-parametru="{{parametru}}" data-link="{{textLink}}" data-forma="{{forma}}">{{date}}</script>
+  <script type="application/json" id="date-locuri">{{dateLocuri}}</script>
   <script src="../assets/vendor/leaflet/leaflet.js"></script>
   <script src="../assets/js/pagina.js" defer></script>
   <script src="../assets/js/harta-parohii.js" defer></script>

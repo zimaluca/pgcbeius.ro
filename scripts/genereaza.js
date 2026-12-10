@@ -46,6 +46,9 @@ const COLECTII = [
       ['Adresă', 'adresa'],
     ],
     locImagine: 'Fotografie: exteriorul bisericii',
+    forma: 'cerc',
+    semn: 'Biserică parohială',
+    vecini: 'institutii',
     etichetaHartaMica: (p) => `Hartă cu locația bisericii din ${p.localitate}`,
   },
   {
@@ -72,6 +75,8 @@ const COLECTII = [
       ['Adresă', 'adresa'],
     ],
     locImagine: 'Fotografie: clădirea',
+    forma: 'romb',
+    semn: 'Alte locuri ale protopopiatului',
     etichetaHartaMica: (p) => `Hartă cu locația: ${p.nume}, ${p.localitate}`,
   },
 ];
@@ -295,10 +300,21 @@ const paginaElement = (p, c) => {
     adresaText: esc(p.adresa || p.localitate),
     etichetaHartaMica: esc(c.etichetaHartaMica(p)),
     date: jsonInPagina([pentruHarta(p, c)]),
+    forma: c.forma,
   });
 };
 
-const paginaLista = (elemente, c) =>
+const legenda = (elemente, c, locuri) => {
+  const semne = [[c.forma === 'romb' ? 'romb' : 'parohie', c.semn]];
+  if (elemente.some((p) => (p.filiale || []).some(areCoordonate))) semne.push(['filiala', 'Filială']);
+  if (locuri.length) semne.push(['romb', locuri[0].semn]);
+  if (semne.length < 2) return '';
+  return `          <ul class="legenda" aria-label="Legenda hărții">\n${semne
+    .map(([tip, text]) => `            <li><span class="legenda__semn legenda__semn--${tip}" aria-hidden="true"></span>${esc(text)}</li>`)
+    .join('\n')}\n          </ul>\n`;
+};
+
+const paginaLista = (elemente, c, locuri) =>
   completeaza(citeste('colectie.html'), {
     ...comune,
     url: `${SITE}/${c.dosar}/`,
@@ -320,11 +336,29 @@ const paginaLista = (elemente, c) =>
       })
       .join('\n'),
     date: jsonInPagina(elemente.map((p) => pentruHarta(p, c))),
+    forma: c.forma,
+    legenda: legenda(elemente, c, locuri),
+    dateLocuri: jsonInPagina(locuri.map(({ semn, ...rest }) => rest)),
   });
+
+const incarcate = new Map(COLECTII.map((c) => [c.dosar, incarca(c)]));
+
+const locuriPentru = (c) => {
+  const alta = COLECTII.find((x) => x.dosar === c.vecini);
+  if (!alta) return [];
+  return incarcate.get(alta.dosar).map((p) => ({
+    nume: p.nume,
+    detaliu: alta.detaliu(p),
+    coordonate: p.coordonate,
+    url: `../${alta.dosar}/${p.slug}.html`,
+    textLink: alta.textLink,
+    semn: alta.semn,
+  }));
+};
 
 let total = 0;
 COLECTII.forEach((c) => {
-  const elemente = incarca(c);
+  const elemente = incarcate.get(c.dosar);
   const iesire = path.join(RADACINA, c.dosar);
   fs.mkdirSync(iesire, { recursive: true });
 
@@ -341,7 +375,7 @@ COLECTII.forEach((c) => {
     fs.writeFileSync(path.join(iesire, `${p.slug}.html`), paginaElement(p, c));
     console.log(`  generat: ${c.dosar}/${p.slug}.html`);
   });
-  fs.writeFileSync(path.join(iesire, 'index.html'), paginaLista(elemente, c));
+  fs.writeFileSync(path.join(iesire, 'index.html'), paginaLista(elemente, c, locuriPentru(c)));
   console.log(`  generat: ${c.dosar}/index.html`);
   total += elemente.length;
 });
