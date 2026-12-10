@@ -48,21 +48,21 @@ const COLECTII = [
     locImagine: 'Fotografie: exteriorul bisericii',
     forma: 'cerc',
     semn: 'Biserică parohială',
-    vecini: 'institutii',
+    vecini: 'locuri',
     etichetaHartaMica: (p) => `Hartă cu locația bisericii din ${p.localitate}`,
   },
   {
-    fisierDate: 'institutii.json',
-    dosar: 'institutii',
-    parametru: 'institutie',
-    titluLista: 'Instituțiile protopopiatului',
-    titluOg: 'Instituțiile Protopopiatului Greco-Catolic Beiuș',
-    firimitura: 'Instituții',
-    descriere: 'Instituțiile Protopopiatului Greco-Catolic Beiuș: ce fac, unde se află și când sunt deschise.',
-    intro: 'Locurile în care protopopiatul lucrează cu copiii, tinerii și comunitatea, pe lângă biserici. Alegeți o instituție de pe hartă sau din listă.',
-    etichetaHarta: 'Harta instituțiilor',
-    textLink: 'Pagina instituției',
-    numar: (n) => (n === 1 ? '1 instituție' : `${n} instituții`),
+    fisierDate: 'locuri.json',
+    dosar: 'locuri',
+    parametru: 'loc',
+    titluLista: 'Alte locuri ale protopopiatului',
+    titluOg: 'Alte locuri ale Protopopiatului Greco-Catolic Beiuș',
+    firimitura: 'Locuri',
+    descriere: 'Locurile Protopopiatului Greco-Catolic Beiuș în afară de biserici: ce sunt, unde se află și când sunt deschise.',
+    intro: 'Locurile protopopiatului în afară de biserici: unde se întâlnește comunitatea și clădirile cu istorie. Alegeți un loc de pe hartă sau din listă.',
+    etichetaHarta: 'Harta locurilor',
+    textLink: 'Pagina locului',
+    numar: (n) => (n === 1 ? '1 loc' : `${n} locuri`),
     ordine: (a, b) => a.nume.localeCompare(b.nume, 'ro'),
     titluInLista: (p) => p.nume,
     detaliu: (p) => p.tip || '',
@@ -427,4 +427,4 @@ PAGINI.forEach((pg) => {
   console.log(`  generat: ${pg.fisier}`);
 });
 
-console.log(`Gata: ${total} pagini de parohii și instituții și ${PAGINI.length} pagini simple.`);
+console.log(`Gata: ${total} pagini de parohii și locuri și ${PAGINI.length} pagini simple.`);

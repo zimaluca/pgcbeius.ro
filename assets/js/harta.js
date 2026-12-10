@@ -39,7 +39,7 @@
     straturi().addTo(harta);
 
     Promise.all([
-      fetch('data/institutii.json').then((r) => (r.ok ? r.json() : [])).catch(() => []),
+      fetch('data/locuri.json').then((r) => (r.ok ? r.json() : [])).catch(() => []),
       parohii,
     ]).then(([locuri, lista]) => {
       const biserici = lista.flatMap((p) => [p.coordonate, ...(p.filiale || []).map((f) => f.coordonate)])

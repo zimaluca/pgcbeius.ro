@@ -14,7 +14,7 @@ Three.js (0.160.0) și Leaflet (1.9.4) sunt copiate în `assets/vendor/`, ca sit
 index.html                       pagina principală
 palatul-episcopal.html           Palatul Episcopal Greco-Catolic
 parohii/                         harta mare + paginile parohiilor (generate)
-institutii/                      harta + paginile instituțiilor, ex. Oratoriul „Colț de Rai” (generate)
+locuri/                          harta + paginile altor locuri (Oratoriul, Palatul, mănăstirea) (generate)
 despre.html                      despre site, simbolistica culorilor
 politica-de-confidentialitate.html
 404.html
@@ -27,14 +27,14 @@ assets/video/    video-ul din hero
 assets/fonts/    fonturi găzduite local
 assets/vendor/   Three.js și Leaflet, copiate local (cu licențele lor)
 assets/models/   modelul 3D al crucii (.glb)
-data/            program.json, parohii.json, institutii.json — datele care se actualizează
-scripts/         generatorul paginilor de parohii și instituții (Node)
+data/            program.json, parohii.json, locuri.json — datele care se actualizează
+scripts/         generatorul paginilor de parohii și locuri (Node)
 docs/            planul de design și notițe
 ```
 
 ## Actualizare conținut
 - Programul slujbelor: `data/program.json` (pagina îl citește singură, nu trebuie rulat nimic)
-- Parohiile și instituțiile: se modifică `data/parohii.json` sau `data/institutii.json`, apoi se regenerează paginile:
+- Parohiile și locurile: se modifică `data/parohii.json` sau `data/locuri.json`, apoi se regenerează paginile:
 
 ```
 node scripts/genereaza.js
@@ -42,12 +42,12 @@ node scripts/genereaza.js
 
 Scriptul creează din șabloanele din `scripts/sabloane/`:
 - `parohii/index.html` (harta + lista) și câte o pagină `parohii/<slug>.html` pentru fiecare parohie;
-- `institutii/index.html` și câte o pagină `institutii/<slug>.html` pentru fiecare instituție;
+- `locuri/index.html` și câte o pagină `locuri/<slug>.html` pentru fiecare loc;
 - `despre.html`, `politica-de-confidentialitate.html` și `404.html`, al căror conținut stă în `scripts/pagini/`.
 
 Aceste pagini nu se editează de mână: se modifică datele, șabloanele sau `scripts/pagini/` și se rulează din nou scriptul. Navbar-ul și footer-ul lor vin din `scripts/sabloane/_nav.html` și `_subsol.html`.
 
-Parohiile și instituțiile folosesc aceleași șabloane: `scripts/sabloane/colectie.html` (harta + lista) și `element.html` (pagina unui loc). Textele care diferă (titluri, etichetele din fișă, parametrul din adresă) stau în lista `COLECTII` din `scripts/genereaza.js`. Pentru o colecție nouă se adaugă un element în `COLECTII` și un fișier în `data/`.
+Parohiile și locurile folosesc aceleași șabloane: `scripts/sabloane/colectie.html` (harta + lista) și `element.html` (pagina unui loc). Textele care diferă (titluri, etichetele din fișă, parametrul din adresă) stau în lista `COLECTII` din `scripts/genereaza.js`. Pentru o colecție nouă se adaugă un element în `COLECTII` și un fișier în `data/`.
 
 `404.html` apare la orice adresă greșită, deci nu poate folosi căi relative obișnuite. Un mic script din `<head>` află singur rădăcina site-ului (`/` pe pgcbeius.ro sau pe serverul local, `/pgcbeius.ro/` pe GitHub Pages) și încarcă stilurile de acolo. Scriptul e pus automat de generator (`bazaDinamica` în `scripts/genereaza.js`).
 
@@ -72,7 +72,7 @@ Parohiile și instituțiile folosesc aceleași șabloane: `scripts/sabloane/cole
 | `galerie` | nu | de obicei nu e nevoie: galeria se face singură din folder (vezi mai jos) |
 | `test` | nu | `true` afișează nota „date de test” |
 
-### Câmpurile unei instituții (`data/institutii.json`)
+### Câmpurile unui loc (`data/locuri.json`)
 La fel ca la parohii (`slug`, `nume`, `localitate`, `coordonate` obligatorii; `adresa`, `rezumat`, `imagine`, `program`, `sectiuni`, `galerie`, `test` opționale), dar în loc de hram și preot fișa are:
 
 | Câmp | Apare în fișă ca | Exemplu |
@@ -82,10 +82,10 @@ La fel ca la parohii (`slug`, `nume`, `localitate`, `coordonate` obligatorii; `a
 | `coordonator` | Coordonator | `prof. Carmen Zima` |
 | `asistentSpiritual` | Asistent spiritual | `pr. Zorel Zima, paroh și protopop de Beiuș` |
 
-`tip` apare și în listă și în fereastra de pe hartă. Pe harta mare, o instituție se deschide cu `institutii/?institutie=<slug>`.
+`tip` apare și în listă și în fereastra de pe hartă. Pe harta mare, un loc se deschide cu `locuri/?loc=<slug>`. Locurile apar și pe harta parohiilor, cu pin în formă de romb.
 
 ### Galeria foto
-La finalul fiecărei pagini de parohie sau instituție apare o galerie, dacă există poze în folderul ei:
+La finalul fiecărei pagini de parohie sau loc apare o galerie, dacă există poze în folderul ei:
 
 ```
 assets/img/galerii/<slug>/     ex. assets/img/galerii/beius/
