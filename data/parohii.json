@@ -145,7 +145,29 @@
         ]
       }
     ],
-    "galerie": []
+    "galerie": [],
+    "filiale": [
+      {
+        "nume": "Biserica de test din Satul Est",
+        "localitate": "Satul Est",
+        "hram": "Sfântul Nicolae",
+        "coordonate": [
+          46.73,
+          22.33
+        ],
+        "descriere": "Filială de test, ca să vedem cum arată filialele pe pagină și pe hartă. Se șterge odată cu parohia de test."
+      },
+      {
+        "nume": "Biserica de test din Satul Vest",
+        "localitate": "Satul Vest",
+        "hram": "",
+        "coordonate": [
+          46.7,
+          22.23
+        ],
+        "descriere": "A doua filială de test, fără hram, ca să vedem că rândul lipsă nu strică pagina."
+      }
+    ]
   },
   {
     "slug": "parohie-test-sud",

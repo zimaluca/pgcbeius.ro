@@ -11,6 +11,8 @@
     fillOpacity: 1,
   };
 
+  const pinFiliala = { radius: 5, color: '#B8913A', weight: 2, fillColor: '#FAF6EE', fillOpacity: 1 };
+
   const straturi = () =>
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
@@ -42,6 +44,11 @@
         return;
       }
       lista.forEach((p) => {
+        (p.filiale || [])
+          .filter((f) => Array.isArray(f.coordonate) && f.coordonate.length === 2)
+          .forEach((f) => {
+            L.circleMarker(f.coordonate, pinFiliala).addTo(harta).bindTooltip(f.localitate || f.nume, { direction: 'top' });
+          });
         L.circleMarker(p.coordonate, pin).addTo(harta).bindTooltip(p.localitate, { direction: 'top' });
       });
     });

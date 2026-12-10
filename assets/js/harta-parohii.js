@@ -11,6 +11,9 @@
 
   const stil = { radius: 7, color: '#7A1E2C', weight: 2, fillColor: '#B8913A', fillOpacity: 1 };
   const stilActiv = { ...stil, radius: 11, weight: 3 };
+  const stilFiliala = { radius: 5, color: '#B8913A', weight: 2, fillColor: '#FAF6EE', fillOpacity: 1 };
+  const stilFilialaActiva = { ...stilFiliala, radius: 7, color: '#7A1E2C' };
+  const filialeDe = (p) => p.filiale || [];
 
   const straturi = () =>
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -24,15 +27,29 @@
     straturi().addTo(harta);
 
     const pini = new Map();
+    const piniFiliale = new Map();
     const elemente = document.querySelectorAll('.lista-parohii [data-slug]');
     let deschisa = null;
 
     const evidentiaza = (slug) => {
       pini.forEach((pin, s) => pin.setStyle(s === slug ? stilActiv : stil));
+      piniFiliale.forEach((lista, s) => lista.forEach((pin) => pin.setStyle(s === slug ? stilFilialaActiva : stilFiliala)));
       elemente.forEach((el) => el.classList.toggle('activ', el.dataset.slug === slug));
     };
 
     parohii.forEach((p) => {
+      piniFiliale.set(p.slug, filialeDe(p).map((f) => {
+        const pinF = L.circleMarker(f.coordonate, stilFiliala).addTo(harta);
+        pinF.bindPopup(
+          `<strong>${esc(f.nume)}</strong>` +
+          `<br>Filială a parohiei ${esc(p.eticheta)}` +
+          `<br><a href="${esc(p.slug)}.html#${esc(f.ancora)}">Despre filială</a>`
+        );
+        pinF.on('popupopen', () => { deschisa = p.slug; evidentiaza(p.slug); });
+        pinF.on('popupclose', () => { deschisa = null; evidentiaza(null); });
+        return pinF;
+      }));
+
       const pin = L.circleMarker(p.coordonate, stil).addTo(harta);
       pin.bindPopup(
         `<strong>${esc(p.nume)}</strong>` +
@@ -45,7 +62,8 @@
     });
 
     if (parohii.length) {
-      harta.fitBounds(L.latLngBounds(parohii.map((p) => p.coordonate)), { padding: [48, 48], maxZoom: 12 });
+      const toate = parohii.flatMap((p) => [p.coordonate, ...filialeDe(p).map((f) => f.coordonate)]);
+      harta.fitBounds(L.latLngBounds(toate), { padding: [48, 48], maxZoom: 12 });
     }
 
     elemente.forEach((el) => {
@@ -72,7 +90,19 @@
     if (p) {
       const harta = L.map(elMic, { scrollWheelZoom: false }).setView(p.coordonate, 13);
       straturi().addTo(harta);
+      filialeDe(p).forEach((f) => {
+        L.circleMarker(f.coordonate, stilFiliala)
+          .addTo(harta)
+          .bindTooltip(f.localitate || f.nume)
+          .on('click', () => {
+            const tinta = document.getElementById(f.ancora);
+            if (tinta) tinta.scrollIntoView({ behavior: 'smooth' });
+          });
+      });
       L.circleMarker(p.coordonate, stilActiv).addTo(harta).bindTooltip(p.eticheta);
+      if (filialeDe(p).length) {
+        harta.fitBounds(L.latLngBounds([p.coordonate, ...filialeDe(p).map((f) => f.coordonate)]), { padding: [32, 32], maxZoom: 13 });
+      }
     }
   }
 })();

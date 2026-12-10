@@ -65,6 +65,10 @@ Parohiile și instituțiile folosesc aceleași șabloane: `scripts/sabloane/cole
 | `program` | nu | `[{ "zi": "Duminică", "ora": "10:00", "slujba": "Sfânta Liturghie" }]` |
 | `programPrincipal` | nu | `true` pune în fișă un link spre programul de pe pagina principală (pentru Beiuș) |
 | `sectiuni` | nu | `[{ "titlu": "Istoric", "paragrafe": ["..."] }]` |
+| `cronologie` | nu | `[{ "an": "1828", "text": "..." }]`: axa timpului, pusă după secțiunea „Istoric” |
+| `personalitati` | nu | `[{ "nume": "...", "ani": "1738–1805", "rol": "..." }]` (`ani` e opțional) |
+| `curiozitati` | nu | `["...", "..."]`: caseta „Știați că?” |
+| `filiale` | nu | `[{ "nume": "...", "localitate": "...", "hram": "...", "coordonate": [46.7, 22.3], "descriere": "..." }]`: bisericile din alte sate ale parohiei; apar în pagină și, dacă au coordonate, pe hărți |
 | `galerie` | nu | de obicei nu e nevoie: galeria se face singură din folder (vezi mai jos) |
 | `test` | nu | `true` afișează nota „date de test” |
 

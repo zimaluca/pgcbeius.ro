@@ -45,6 +45,12 @@
   font-size: var(--marime-h3);
   line-height: 1.2;
 }
+.lista__filiale {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: var(--marime-mica);
+  color: var(--text-estompat);
+}
 .lista__hram {
   font-size: var(--marime-mica);
   color: var(--text-estompat);
@@ -224,6 +230,31 @@
   margin: 0;
   padding-top: 0.2rem;
 }
+
+.filiale {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--linie-aurie);
+}
+.filiale li {
+  padding-block: var(--s-3);
+  border-bottom: 1px solid rgba(184, 145, 58, 0.4);
+  scroll-margin-top: calc(var(--inaltime-nav) + var(--s-3));
+}
+.filiale h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.filiale p { margin: 0.5rem 0 0; }
+.filiale .filiale__hram {
+  margin-top: 0.25rem;
+  font-size: var(--marime-mica);
+  color: var(--auriu-text);
+}
+.filiale li:target h3 { color: var(--visiniu); }
 
 .personalitati {
   display: grid;

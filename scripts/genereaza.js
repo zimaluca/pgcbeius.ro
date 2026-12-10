@@ -106,12 +106,22 @@ const partiCompune = (radacina) => ({
 });
 const comune = partiCompune('../');
 
+const areCoordonate = (x) => Array.isArray(x.coordonate) && x.coordonate.length === 2;
+
+const ancoraFiliala = (f) => `filiala-${ancora(f.localitate || f.nume)}`;
+
 const pentruHarta = (p, c) => ({
   slug: p.slug,
   nume: p.nume,
   detaliu: c.detaliu(p),
   eticheta: c.eticheta(p),
   coordonate: p.coordonate,
+  filiale: (p.filiale || []).filter(areCoordonate).map((f) => ({
+    nume: f.nume,
+    localitate: f.localitate,
+    coordonate: f.coordonate,
+    ancora: ancoraFiliala(f),
+  })),
 });
 
 const randFisa = (eticheta, valoare) =>
@@ -160,6 +170,15 @@ const personalitati = (lista) => ({
     .join('\n')}\n          </ul>`,
 });
 
+const filiale = (lista) => ({
+  titlu: 'Filiale',
+  html: `          <ul class="filiale">\n${lista
+    .map((f) => `            <li id="${ancoraFiliala(f)}">\n              <h3>${esc(f.nume)}</h3>${
+      f.hram ? `\n              <p class="filiale__hram">Hram: ${esc(f.hram)}</p>` : ''
+    }${f.descriere ? `\n              <p>${esc(f.descriere)}</p>` : ''}\n            </li>`)
+    .join('\n')}\n          </ul>`,
+});
+
 const curiozitati = (lista) => ({
   titlu: 'Știați că?',
   clasa: 'parohie__sectiune--stiati',
@@ -182,6 +201,7 @@ const blocuri = (p) => {
   if (p.cronologie && p.cronologie.length && !lista.some((b) => b.titlu === 'Cronologie')) {
     lista.push(cronologie(p.cronologie));
   }
+  if (p.filiale && p.filiale.length) lista.push(filiale(p.filiale));
   if (p.personalitati && p.personalitati.length) lista.push(personalitati(p.personalitati));
   if (stiati.length) lista.push(curiozitati(stiati));
   return lista.map((b) => ({ ...b, id: ancora(b.titlu) }));
@@ -294,7 +314,9 @@ const paginaLista = (elemente, c) =>
     lista: elemente
       .map((p) => {
         const detaliu = c.detaliu(p) || p.nume;
-        return `            <li><a href="${p.slug}.html" data-slug="${p.slug}"><span class="lista__loc">${esc(c.titluInLista(p))}</span><span class="lista__hram">${esc(detaliu)}</span></a></li>`;
+        const fil = (p.filiale || []).map((f) => f.localitate || f.nume);
+        const randFiliale = fil.length ? `<span class="lista__filiale">Filiale: ${esc(fil.join(', '))}</span>` : '';
+        return `            <li><a href="${p.slug}.html" data-slug="${p.slug}"><span class="lista__loc">${esc(c.titluInLista(p))}</span><span class="lista__hram">${esc(detaliu)}</span>${randFiliale}</a></li>`;
       })
       .join('\n'),
     date: jsonInPagina(elemente.map((p) => pentruHarta(p, c))),
